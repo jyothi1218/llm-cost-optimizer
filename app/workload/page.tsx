@@ -11,9 +11,71 @@ export default function WorkloadPage() {
   const [outputTokens, setOutputTokens] = useState("500");
   const [task, setTask] = useState("General chat");
   const [quality, setQuality] = useState("Balanced");
-
   const [cachedShare, setCachedShare] = useState("0");
   const [batchShare, setBatchShare] = useState("0");
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    setError("");
+    setIsSubmitting(true);
+
+    const data = {
+      provider,
+      model,
+      requests,
+      inputTokens,
+      outputTokens,
+      task,
+      quality,
+      cachedShare,
+      batchShare,
+    };
+
+    const workload = {
+      provider,
+      model,
+      requests: Number(requests),
+      inputTokens: Number(inputTokens),
+      outputTokens: Number(outputTokens),
+      task,
+      quality,
+      cachedShare: Number(cachedShare),
+      batchShare: Number(batchShare),
+    };
+
+    try {
+      const response = await fetch("/api/workload", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ workload }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        setError(
+          result.error || "Unable to validate your workload. Please try again."
+        );
+        setIsSubmitting(false);
+        return;
+      }
+
+      sessionStorage.setItem("workload", JSON.stringify(data));
+
+      window.location.href = "/results";
+    } catch {
+      setError(
+        "Unable to connect to the server. Please check your connection and try again."
+      );
+      setIsSubmitting(false);
+    }
+  }
 
   return (
     <main className="min-h-screen bg-[#080d18] px-6 py-12 text-white">
@@ -38,24 +100,7 @@ export default function WorkloadPage() {
         </div>
 
         <form
-          onSubmit={(event) => {
-            event.preventDefault();
-
-            const data = {
-              provider,
-              model,
-              requests,
-              inputTokens,
-              outputTokens,
-              task,
-              quality,
-              cachedShare,
-              batchShare,
-            };
-
-            sessionStorage.setItem("workload", JSON.stringify(data));
-            window.location.href = "/results";
-          }}
+          onSubmit={handleSubmit}
           className="mt-10 space-y-7 rounded-2xl border border-slate-700 bg-[#111a2b] p-8"
         >
           <div>
@@ -77,7 +122,7 @@ export default function WorkloadPage() {
                 "Google Gemini",
                 "Mistral",
                 "DeepSeek",
-                "Llama (Groq/Together)",
+                "Groq",
               ].map((item) => (
                 <option key={item}>{item}</option>
               ))}
@@ -224,11 +269,18 @@ export default function WorkloadPage() {
             />
           </div>
 
+          {error && (
+            <p className="rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-300">
+              {error}
+            </p>
+          )}
+
           <button
             type="submit"
-            className="w-full rounded-lg bg-cyan-400 px-6 py-4 font-bold text-slate-950 hover:bg-cyan-300"
+            disabled={isSubmitting}
+            className="w-full rounded-lg bg-cyan-400 px-6 py-4 font-bold text-slate-950 hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Analyze my AI costs →
+            {isSubmitting ? "Validating workload..." : "Analyze my AI costs →"}
           </button>
         </form>
 

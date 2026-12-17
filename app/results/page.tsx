@@ -600,9 +600,11 @@ export default function ResultsPage() {
                   Estimated savings: {money(cachingOnly.totalSavings)}
                 </p>
 
-                <p className="mt-1 text-xs text-slate-500">
-                  Uses your repeated-prefix share of {cachedShare}%.
-                </p>
+               <p className="mt-1 text-xs leading-5 text-slate-500">
+  Standalone caching scenario using your {cachedShare}% repeated-prefix
+  share, without batch processing. In the combined estimate, caching
+  savings are lower because batch-eligible traffic is calculated separately.
+</p>
               </div>
 
               {/* BATCH ONLY */}
