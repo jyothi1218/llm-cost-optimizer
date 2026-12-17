@@ -14,8 +14,69 @@ export default function WorkloadPage() {
   const [cachedShare, setCachedShare] = useState("0");
   const [batchShare, setBatchShare] = useState("0");
 
+  const [description, setDescription] = useState("");
+  const [isParsing, setIsParsing] = useState(false);
+  const [aiMessage, setAiMessage] = useState("");
+  const [aiParsed, setAiParsed] = useState(false);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+
+  async function handleParse() {
+    setAiMessage("");
+    setError("");
+    setAiParsed(false);
+
+    if (!description.trim()) {
+      setAiMessage("Please describe your AI workload first.");
+      return;
+    }
+
+    setIsParsing(true);
+
+    try {
+      const response = await fetch("/api/parse-workload", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ description }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        setAiMessage(
+          result.error ||
+            "AI parsing is unavailable. You can enter your details manually."
+        );
+        return;
+      }
+
+      const workload = result.workload;
+
+      setProvider(workload.provider);
+      setModel(workload.model);
+      setRequests(String(workload.requests));
+      setInputTokens(String(workload.inputTokens));
+      setOutputTokens(String(workload.outputTokens));
+      setTask(workload.task);
+      setQuality(workload.quality);
+      setCachedShare(String(workload.cachedShare));
+      setBatchShare(String(workload.batchShare));
+
+      setAiParsed(true);
+      setAiMessage(
+        "Workload details extracted. Please review and edit the fields below."
+      );
+    } catch {
+      setAiMessage(
+        "Unable to connect to the AI service. Please enter your details manually."
+      );
+    } finally {
+      setIsParsing(false);
+    }
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -60,14 +121,14 @@ export default function WorkloadPage() {
 
       if (!response.ok || !result.success) {
         setError(
-          result.error || "Unable to validate your workload. Please try again."
+          result.error ||
+            "Unable to validate your workload. Please try again."
         );
         setIsSubmitting(false);
         return;
       }
 
       sessionStorage.setItem("workload", JSON.stringify(data));
-
       window.location.href = "/results";
     } catch {
       setError(
@@ -99,10 +160,76 @@ export default function WorkloadPage() {
           </p>
         </div>
 
+        <section className="mt-10 rounded-2xl border border-cyan-500/30 bg-[#111a2b] p-8">
+          <p className="font-semibold text-cyan-400">
+            AI workload assistant
+          </p>
+
+          <h2 className="mt-2 text-xl font-bold">
+            Describe your AI usage in plain English
+          </h2>
+
+          <p className="mt-2 text-sm leading-6 text-slate-400">
+            For example: I have 50,000 monthly requests, around 1,000
+            input tokens and 500 output tokens per request. I use AI
+            mainly for customer support.
+          </p>
+
+          <textarea
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            maxLength={2000}
+            rows={4}
+            placeholder="Describe your AI workload here..."
+            className="mt-5 w-full rounded-lg border border-slate-700 bg-[#080d18] p-4 text-white placeholder:text-slate-500"
+          />
+
+          <p className="mt-2 text-right text-xs text-slate-500">
+            {description.length}/2000 characters
+          </p>
+
+          <button
+            type="button"
+            onClick={handleParse}
+            disabled={isParsing}
+            className="mt-4 w-full rounded-lg border border-cyan-400 px-6 py-3 font-semibold text-cyan-300 hover:bg-cyan-400/10 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {isParsing ? "Parsing workload..." : "Parse workload with AI →"}
+          </button>
+
+          {aiMessage && (
+            <p
+              className={`mt-4 rounded-lg border p-4 text-sm ${
+                aiParsed
+                  ? "border-green-500/40 bg-green-500/10 text-green-300"
+                  : "border-amber-500/40 bg-amber-500/10 text-amber-300"
+              }`}
+            >
+              {aiMessage}
+            </p>
+          )}
+        </section>
+
         <form
           onSubmit={handleSubmit}
-          className="mt-10 space-y-7 rounded-2xl border border-slate-700 bg-[#111a2b] p-8"
+          className="mt-8 space-y-7 rounded-2xl border border-slate-700 bg-[#111a2b] p-8"
         >
+          <div>
+            <h2 className="text-xl font-bold">Review your workload</h2>
+
+            <p className="mt-2 text-sm text-slate-400">
+              {aiParsed
+                ? "These fields were extracted by AI. Review and edit them before continuing."
+                : "You can fill in these fields manually if AI parsing is unavailable."}
+            </p>
+          </div>
+
+          {aiParsed && (
+            <p className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 p-3 text-sm text-cyan-300">
+              AI-filled values — please verify every field before analyzing.
+            </p>
+          )}
+
           <div>
             <label className="mb-2 block text-sm font-semibold">
               Current AI provider
@@ -110,10 +237,7 @@ export default function WorkloadPage() {
 
             <select
               value={provider}
-              onChange={(e) => {
-                setProvider(e.target.value);
-                setModel("");
-              }}
+              onChange={(e) => setProvider(e.target.value)}
               className="w-full rounded-lg border border-slate-700 bg-[#080d18] p-4 text-white"
             >
               {[
