@@ -11,7 +11,11 @@ describe("Cost engine tests", () => {
     const pricing = findModelPricing("OpenAI", "GPT-4o");
     expect(pricing).toBeDefined();
 
-    const result = calculateCost(1_000_000, 1_000_000, pricing!);
+    const result = calculateCost(
+      1_000_000,
+      1_000_000,
+      pricing!
+    );
 
     expect(result.inputCost).toBe(4.25);
     expect(result.outputCost).toBe(17);
@@ -33,7 +37,11 @@ describe("Cost engine tests", () => {
     const pricing = findModelPricing("OpenAI", "GPT-4o");
     expect(pricing).toBeDefined();
 
-    const result = calculateCost(2_000_000, 0, pricing!);
+    const result = calculateCost(
+      2_000_000,
+      0,
+      pricing!
+    );
 
     expect(result.inputCost).toBe(8.5);
     expect(result.outputCost).toBe(0);
@@ -44,7 +52,11 @@ describe("Cost engine tests", () => {
     const pricing = findModelPricing("OpenAI", "GPT-4o");
     expect(pricing).toBeDefined();
 
-    const result = calculateCost(0, 2_000_000, pricing!);
+    const result = calculateCost(
+      0,
+      2_000_000,
+      pricing!
+    );
 
     expect(result.inputCost).toBe(0);
     expect(result.outputCost).toBe(34);
@@ -55,7 +67,11 @@ describe("Cost engine tests", () => {
     const pricing = findModelPricing("OpenAI", "GPT-4o");
     expect(pricing).toBeDefined();
 
-    const result = calculateCost(100_000, 50_000, pricing!);
+    const result = calculateCost(
+      100_000,
+      50_000,
+      pricing!
+    );
 
     expect(result.inputCost).toBeCloseTo(0.425);
     expect(result.outputCost).toBeCloseTo(0.85);
@@ -76,7 +92,9 @@ describe("Optimization engine tests", () => {
       0
     );
 
-    expect(result.optimizedCost).toBeCloseTo(result.baselineCost);
+    expect(result.optimizedCost).toBeCloseTo(
+      result.baselineCost
+    );
     expect(result.totalSavings).toBeCloseTo(0);
   });
 
@@ -110,7 +128,7 @@ describe("Optimization engine tests", () => {
     );
 
     expect(result.baselineCost).toBeCloseTo(21.25);
-    expect(result.batchSavings).toBeCloseTo(15);
-    expect(result.optimizedCost).toBeCloseTo(6.25);
+    expect(result.batchSavings).toBeCloseTo(10.625);
+    expect(result.optimizedCost).toBeCloseTo(10.625);
   });
 });
