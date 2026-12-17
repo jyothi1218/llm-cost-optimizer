@@ -35,10 +35,11 @@ Optimization engine tests:
 
 ### 2. tests/llm-validation.test.ts
 
-This file contains 2 tests.
+This file contains 3 tests.
 
 1. Accepts a valid AI-generated workload.
 2. Rejects invalid AI-generated workload data.
+3. Accepts Groq as a supported provider.
 
 ## Validation Module
 
@@ -70,9 +71,9 @@ Vitest executes all test files and reports passed and failed tests.
 ## Latest Test Results
 
 - Test files: 2 passed
-- Total tests: 10 passed
+- Total tests: 11 passed
 - Cost and optimization tests: 8
-- LLM validation tests: 2
+- LLM validation tests: 3
 - Failed tests: 0
 
 ## Limitations
@@ -80,6 +81,7 @@ Vitest executes all test files and reports passed and failed tests.
 These tests verify deterministic calculations and workload data validation.
 
 They do not yet verify:
+
 - Live API pricing updates
 - Actual AI provider responses
 - Real API integration

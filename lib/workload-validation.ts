@@ -17,7 +17,7 @@ const allowedProviders = [
   "Google Gemini",
   "Mistral",
   "DeepSeek",
-  "Llama (Groq/Together)",
+  "Groq",
 ];
 
 const allowedTasks = [
@@ -38,7 +38,11 @@ const allowedQualities = [
 export function isValidWorkloadIntake(
   value: unknown
 ): value is WorkloadIntake {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+  if (
+    typeof value !== "object" ||
+    value === null ||
+    Array.isArray(value)
+  ) {
     return false;
   }
 
@@ -51,7 +55,10 @@ export function isValidWorkloadIntake(
     return false;
   }
 
-  if (typeof data.model !== "string" || data.model.trim() === "") {
+  if (
+    typeof data.model !== "string" ||
+    data.model.trim() === ""
+  ) {
     return false;
   }
 

@@ -27,10 +27,9 @@ export type OptimizedCostResult = {
   outputCost: number;
 };
 
-// All prices are USD per 1 million tokens.
-// Standard text-token prices are used.
-// Special modalities and long-context surcharges are excluded.
-// DeepSeek prices use off-peak rates.
+// Prices are USD per 1 million tokens.
+// These are estimates based on the linked public pricing pages.
+// Check provider pricing before making purchasing decisions.
 
 const OPENAI_SOURCE =
   "https://developers.openai.com/api/docs/pricing";
@@ -51,9 +50,7 @@ const GROQ_SOURCE =
   "https://console.groq.com/docs/models";
 
 export const modelPricing: ModelPricing[] = [
-  // ==========================================
   // OPENAI
-  // ==========================================
 
   {
     provider: "OpenAI",
@@ -63,8 +60,7 @@ export const modelPricing: ModelPricing[] = [
     outputPrice: 40,
     cachedInputPrice: 0.4,
     source: OPENAI_SOURCE,
-    note:
-      "Standard pricing per million tokens. Cached input pricing is included. No batch discount assumed.",
+    note: "Verify exact model availability and pricing before use.",
   },
   {
     provider: "OpenAI",
@@ -74,8 +70,7 @@ export const modelPricing: ModelPricing[] = [
     outputPrice: 10,
     cachedInputPrice: 0.1,
     source: OPENAI_SOURCE,
-    note:
-      "Standard pricing per million tokens. Cached input pricing is included. No batch discount assumed.",
+    note: "Verify exact model availability and pricing before use.",
   },
   {
     provider: "OpenAI",
@@ -85,8 +80,7 @@ export const modelPricing: ModelPricing[] = [
     outputPrice: 0.5,
     cachedInputPrice: 0.01,
     source: OPENAI_SOURCE,
-    note:
-      "Standard pricing per million tokens. Cached input pricing is included. No batch discount assumed.",
+    note: "Verify exact model availability and pricing before use.",
   },
   {
     provider: "OpenAI",
@@ -97,13 +91,10 @@ export const modelPricing: ModelPricing[] = [
     cachedInputPrice: 2.125,
     batchDiscountPercent: 70.5882352941,
     source: OPENAI_SOURCE,
-    note:
-      "Deprecated model retained for existing workload estimates. Batch API rates are $1.25 input and $5 output per million tokens. Cache-write charges are not included.",
+    note: "Standard rates. Batch rates are $1.25 input and $5 output per million tokens. Cache-write charges are excluded.",
   },
 
-  // ==========================================
   // ANTHROPIC
-  // ==========================================
 
   {
     provider: "Anthropic",
@@ -114,8 +105,7 @@ export const modelPricing: ModelPricing[] = [
     cachedInputPrice: 0.2,
     batchDiscountPercent: 50,
     source: ANTHROPIC_SOURCE,
-    note:
-      "Standard global rates. Cache-hit input pricing is included. Batch API has a 50% discount. Cache-write charges are not included.",
+    note: "Verify model availability, cache rules and batch eligibility.",
   },
   {
     provider: "Anthropic",
@@ -126,8 +116,7 @@ export const modelPricing: ModelPricing[] = [
     cachedInputPrice: 0.1,
     batchDiscountPercent: 50,
     source: ANTHROPIC_SOURCE,
-    note:
-      "Standard global rates. Cache-hit input pricing is included. Batch API has a 50% discount. Cache-write charges are not included.",
+    note: "Verify model availability, cache rules and batch eligibility.",
   },
   {
     provider: "Anthropic",
@@ -138,13 +127,10 @@ export const modelPricing: ModelPricing[] = [
     cachedInputPrice: 0.01,
     batchDiscountPercent: 50,
     source: ANTHROPIC_SOURCE,
-    note:
-      "Standard rates for prompts up to 100K tokens. Higher prompt lengths have different rates. Cache-write charges are not included.",
+    note: "Verify model availability, cache rules and batch eligibility.",
   },
 
-  // ==========================================
   // GOOGLE GEMINI
-  // ==========================================
 
   {
     provider: "Google Gemini",
@@ -155,8 +141,7 @@ export const modelPricing: ModelPricing[] = [
     cachedInputPrice: 0.2,
     batchDiscountPercent: 50,
     source: GEMINI_SOURCE,
-    note:
-      "Standard global rates for prompts up to 200K input tokens. Batch rates are 50% lower. Higher-context pricing is not included.",
+    note: "Standard rates for prompts up to 200K tokens. Higher-context pricing and cache-write charges are excluded.",
   },
   {
     provider: "Google Gemini",
@@ -167,8 +152,7 @@ export const modelPricing: ModelPricing[] = [
     cachedInputPrice: 0.03,
     batchDiscountPercent: 50,
     source: GEMINI_SOURCE,
-    note:
-      "Standard global rates. Batch rates are 50% lower. Cache-write charges are not included.",
+    note: "Verify exact model availability and pricing before use.",
   },
   {
     provider: "Google Gemini",
@@ -179,13 +163,10 @@ export const modelPricing: ModelPricing[] = [
     cachedInputPrice: 0.025,
     batchDiscountPercent: 50,
     source: GEMINI_SOURCE,
-    note:
-      "Standard global rates. Batch rates are 50% lower. Cache-write charges are not included.",
+    note: "Verify exact model availability and pricing before use.",
   },
 
-  // ==========================================
   // MISTRAL
-  // ==========================================
 
   {
     provider: "Mistral",
@@ -195,8 +176,7 @@ export const modelPricing: ModelPricing[] = [
     outputPrice: 2.1,
     cachedInputPrice: 0.07,
     source: MISTRAL_SOURCE,
-    note:
-      "Standard text-token rates. Cached input rate is included. No batch discount assumed.",
+    note: "Verify exact model availability and pricing before use.",
   },
   {
     provider: "Mistral",
@@ -205,8 +185,7 @@ export const modelPricing: ModelPricing[] = [
     inputPrice: 0.15,
     outputPrice: 0.6,
     source: MISTRAL_SOURCE,
-    note:
-      "Standard text-token rates. No separate cached-input price or batch discount assumed.",
+    note: "No caching or batch discount assumed.",
   },
   {
     provider: "Mistral",
@@ -216,13 +195,11 @@ export const modelPricing: ModelPricing[] = [
     outputPrice: 0.1,
     cachedInputPrice: 0.01,
     source: MISTRAL_SOURCE,
-    note:
-      "Standard text-token rates. Cached input rate is included. No batch discount assumed.",
+    note: "Verify exact model availability and pricing before use.",
   },
 
-  // ==========================================
   // DEEPSEEK
-  // ==========================================
+  // Off-peak rates. Peak rates may differ.
 
   {
     provider: "DeepSeek",
@@ -232,8 +209,7 @@ export const modelPricing: ModelPricing[] = [
     outputPrice: 1.98,
     cachedInputPrice: 0.022,
     source: DEEPSEEK_SOURCE,
-    note:
-      "Off-peak API rates per million tokens. Peak rates are input $1.32, output $3.96, and cached input $0.044. No batch discount assumed.",
+    note: "Off-peak rates. Peak input is $1.32, output is $3.96, and cached input is $0.044 per million tokens.",
   },
   {
     provider: "DeepSeek",
@@ -243,44 +219,35 @@ export const modelPricing: ModelPricing[] = [
     outputPrice: 0.6,
     cachedInputPrice: 0.003,
     source: DEEPSEEK_SOURCE,
-    note:
-      "Off-peak API rates per million tokens. Peak rates are input $0.30, output $1.20, and cached input $0.006. No batch discount assumed.",
+    note: "Off-peak rates. Peak input is $0.30, output is $1.20, and cached input is $0.006 per million tokens.",
   },
 
-  // ==========================================
   // OPEN-WEIGHT MODELS HOSTED ON GROQ
   // These are GPT-OSS models, not Llama models.
-  // Provider label is retained for compatibility
-  // with the existing workload form.
-  // ==========================================
 
   {
-    provider: "Llama (Groq/Together)",
+    provider: "Groq",
     model: "openai/gpt-oss-120b",
     tier: "Flagship",
     inputPrice: 0.33,
     outputPrice: 0.71,
     cachedInputPrice: 0.17,
     source: GROQ_SOURCE,
-    note:
-      "OpenAI GPT-OSS 120B open-weight model hosted on Groq. Cached input rate is included. No batch discount assumed.",
+    note: "OpenAI GPT-OSS 120B hosted on Groq. Verify current model-specific pricing.",
   },
   {
-    provider: "Llama (Groq/Together)",
+    provider: "Groq",
     model: "openai/gpt-oss-20b",
     tier: "Small",
     inputPrice: 0.17,
     outputPrice: 0.36,
     cachedInputPrice: 0.09,
     source: GROQ_SOURCE,
-    note:
-      "OpenAI GPT-OSS 20B open-weight model hosted on Groq. Cached input rate is included. No batch discount assumed.",
+    note: "OpenAI GPT-OSS 20B hosted on Groq. Verify current model-specific pricing.",
   },
 ];
 
-// ==========================================
-// BASIC MONTHLY COST CALCULATION
-// ==========================================
+// BASIC COST CALCULATION
 
 export function calculateCost(
   inputTokens: number,
@@ -311,16 +278,13 @@ export function calculateCost(
   };
 }
 
-// ==========================================
 // OPTIMIZED COST CALCULATION
-// ==========================================
 
-// Batch traffic and cached traffic are treated
-// as separate groups to avoid double counting.
+// Batch traffic and cached traffic are treated as separate groups.
+// This prevents applying both discounts to the same input tokens.
 //
-// This is an estimate. It assumes the stated
-// cached share actually receives cache hits.
-// Cache-write costs are not included.
+// This remains an estimate. Actual provider eligibility,
+// cache-write charges and provider-specific rules may differ.
 
 export function calculateOptimizedCost(
   inputTokens: number,
@@ -366,7 +330,6 @@ export function calculateOptimizedCost(
     ? batchSharePercent / 100
     : 0;
 
-  // Separate batch traffic from normal traffic.
   const batchInputTokens = inputTokens * batchShare;
   const normalInputTokens =
     inputTokens - batchInputTokens;
@@ -375,7 +338,6 @@ export function calculateOptimizedCost(
   const normalOutputTokens =
     outputTokens - batchOutputTokens;
 
-  // Apply caching only to normal input traffic.
   const cachedTokens =
     normalInputTokens * (cachedSharePercent / 100);
 
@@ -419,20 +381,16 @@ export function calculateOptimizedCost(
   const optimizedCost = inputCost + outputCost;
 
   const cachingSavings =
-    cachedTokens > 0
-      ? (cachedTokens / 1_000_000) *
-        (pricing.inputPrice - cachedPrice)
-      : 0;
+    (cachedTokens / 1_000_000) *
+    (pricing.inputPrice - cachedPrice);
 
   const batchSavings =
-    batchShare > 0
-      ? (
-          (batchInputTokens / 1_000_000) *
-            pricing.inputPrice +
-          (batchOutputTokens / 1_000_000) *
-            pricing.outputPrice
-        ) * batchDiscount
-      : 0;
+    (
+      (batchInputTokens / 1_000_000) *
+        pricing.inputPrice +
+      (batchOutputTokens / 1_000_000) *
+        pricing.outputPrice
+    ) * batchDiscount;
 
   return {
     baselineCost: baseline.totalCost,
@@ -445,9 +403,7 @@ export function calculateOptimizedCost(
   };
 }
 
-// ==========================================
 // FIND MODEL PRICING
-// ==========================================
 
 export function findModelPricing(
   provider: string,

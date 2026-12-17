@@ -34,4 +34,20 @@ describe("LLM workload output validation tests", () => {
 
     expect(isValidWorkloadIntake(invalidWorkload)).toBe(false);
   });
+
+  test("accepts Groq as a supported provider", () => {
+    const groqWorkload = {
+      provider: "Groq",
+      model: "openai/gpt-oss-120b",
+      requests: 100000,
+      inputTokens: 1000,
+      outputTokens: 500,
+      task: "General chat",
+      quality: "Balanced",
+      cachedShare: 0,
+      batchShare: 0,
+    };
+
+    expect(isValidWorkloadIntake(groqWorkload)).toBe(true);
+  });
 });
