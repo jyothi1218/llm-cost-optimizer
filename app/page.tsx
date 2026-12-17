@@ -1,19 +1,21 @@
 
-const providers = ["OpenAI", "Anthropic", "Google Gemini", "Mistral", "DeepSeek", "Llama"];
+const providers = ["OpenAI", "Anthropic", "Google Gemini", "Mistral", "DeepSeek", "Groq"];
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#080d18] text-white">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-        <div className="text-2xl font-bold tracking-tight">
+        <a href="/" className="text-2xl font-bold tracking-tight">
           <span className="text-cyan-400">meter</span>line
-        </div>
+        </a>
+
         <div className="hidden gap-8 text-sm text-slate-300 md:flex">
           <a href="#how-it-works" className="hover:text-cyan-400">How it works</a>
           <a href="#providers" className="hover:text-cyan-400">Providers</a>
           <a href="#benefits" className="hover:text-cyan-400">Benefits</a>
         </div>
-        <a href="#how-it-works" className="rounded-lg bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-300">
+
+        <a href="/workload" className="rounded-lg bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-300">
           Get started →
         </a>
       </nav>
@@ -23,24 +25,28 @@ export default function Home() {
           <div className="mb-6 inline-flex rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-300">
             ✦ Smarter AI spending starts here
           </div>
+
           <h1 className="text-5xl font-extrabold leading-tight tracking-tight md:text-6xl">
             Stop overpaying for <span className="text-cyan-400">AI.</span>
             <br />
             Start optimizing.
           </h1>
+
           <p className="mt-6 max-w-xl text-lg leading-8 text-slate-400">
             Find the most cost-effective LLMs for your workload.
             Compare providers, discover cheaper alternatives, and
             reduce your AI API spending without sacrificing quality.
           </p>
+
           <div className="mt-9 flex flex-wrap gap-4">
-            <a href="#how-it-works" className="rounded-lg bg-cyan-400 px-7 py-4 font-bold text-slate-950 hover:bg-cyan-300">
+            <a href="/workload" className="rounded-lg bg-cyan-400 px-7 py-4 font-bold text-slate-950 hover:bg-cyan-300">
               Analyze your AI costs →
             </a>
             <a href="#providers" className="rounded-lg border border-slate-700 px-7 py-4 font-semibold text-white hover:border-cyan-400">
               Explore providers
             </a>
           </div>
+
           <p className="mt-6 text-sm text-slate-500">
             Built for developers, startups, and AI-powered businesses.
           </p>
@@ -51,8 +57,10 @@ export default function Home() {
             <h2 className="text-lg font-semibold">Your AI cost overview</h2>
             <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs text-emerald-400">Illustrative example</span>
           </div>
+
           <p className="mt-8 text-sm text-slate-400">Potential monthly savings</p>
           <div className="mt-2 text-5xl font-bold text-emerald-400">$1,240</div>
+
           <div className="mt-8 space-y-5">
             <div>
               <div className="mb-2 flex justify-between text-sm">
@@ -63,6 +71,7 @@ export default function Home() {
                 <div className="h-3 w-full rounded-full bg-slate-400" />
               </div>
             </div>
+
             <div>
               <div className="mb-2 flex justify-between text-sm">
                 <span className="text-slate-300">Optimized spending</span>
@@ -73,6 +82,7 @@ export default function Home() {
               </div>
             </div>
           </div>
+
           <div className="mt-8 grid grid-cols-2 gap-4">
             <div className="rounded-xl bg-slate-800/80 p-4">
               <p className="text-xs text-slate-400">Annual savings</p>
@@ -83,6 +93,7 @@ export default function Home() {
               <p className="mt-2 text-2xl font-bold text-emerald-400">62%</p>
             </div>
           </div>
+
           <p className="mt-5 text-xs text-slate-500">
             Example figures only. Actual savings depend on your workload.
           </p>
@@ -108,13 +119,16 @@ export default function Home() {
         <div className="text-center">
           <p className="font-semibold text-cyan-400">SIMPLE PROCESS</p>
           <h2 className="mt-3 text-3xl font-bold md:text-4xl">Optimize in three steps</h2>
-          <p className="mt-4 text-slate-400">Understand your workload. Discover savings. Make smarter decisions.</p>
+          <p className="mt-4 text-slate-400">
+            Understand your workload. Discover savings. Make smarter decisions.
+          </p>
         </div>
+
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {[
             { number: "01", title: "Describe your workload", description: "Tell us which AI models you use, your monthly requests, and token usage." },
             { number: "02", title: "Analyze your costs", description: "Compare model prices and identify opportunities for caching, batching, and routing." },
-            { number: "03", title: "Save on AI spending", description: "Get clear recommendations and a shareable cost optimization report." },
+            { number: "03", title: "Save on AI spending", description: "Get clear recommendations and a cost optimization report." },
           ].map((step) => (
             <div key={step.number} className="rounded-2xl border border-slate-700 bg-[#111a2b] p-8">
               <p className="text-3xl font-bold text-cyan-400">{step.number}</p>
@@ -132,7 +146,7 @@ export default function Home() {
             Make every token count. Find smarter ways to use AI and build
             more efficient applications.
           </p>
-          <a href="#how-it-works" className="mt-8 inline-block rounded-lg bg-cyan-400 px-7 py-4 font-bold text-slate-950 hover:bg-cyan-300">
+          <a href="/workload" className="mt-8 inline-block rounded-lg bg-cyan-400 px-7 py-4 font-bold text-slate-950 hover:bg-cyan-300">
             Start optimizing →
           </a>
         </div>
