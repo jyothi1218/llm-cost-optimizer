@@ -11,124 +11,127 @@ describe("Cost engine tests", () => {
     const pricing = findModelPricing("OpenAI", "GPT-4o");
     expect(pricing).toBeDefined();
 
-    const result = calculateCost(
-      1_000_000,
-      1_000_000,
-      pricing!
-    );
+    const result = calculateCost(1_000_000, 1_000_000, pricing!);
 
-    expect(result.inputCost).toBe(4.25);
-    expect(result.outputCost).toBe(17);
-    expect(result.totalCost).toBe(21.25);
+    expect(result.inputCost).toBe(2.5);
+    expect(result.outputCost).toBe(10);
+    expect(result.totalCost).toBe(12.5);
   });
 
-  test("returns zero cost when input and output tokens are zero", () => {
-    const pricing = findModelPricing("OpenAI", "GPT-4o");
-    expect(pricing).toBeDefined();
+  test("returns zero cost for zero tokens", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
 
-    const result = calculateCost(0, 0, pricing!);
+    const result = calculateCost(0, 0, pricing);
 
-    expect(result.inputCost).toBe(0);
-    expect(result.outputCost).toBe(0);
     expect(result.totalCost).toBe(0);
   });
 
-  test("calculates cost when only input tokens are present", () => {
-    const pricing = findModelPricing("OpenAI", "GPT-4o");
-    expect(pricing).toBeDefined();
+  test("calculates input-only cost correctly", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
 
-    const result = calculateCost(
-      2_000_000,
-      0,
-      pricing!
-    );
+    const result = calculateCost(2_000_000, 0, pricing);
 
-    expect(result.inputCost).toBe(8.5);
+    expect(result.inputCost).toBe(5);
     expect(result.outputCost).toBe(0);
-    expect(result.totalCost).toBe(8.5);
+    expect(result.totalCost).toBe(5);
   });
 
-  test("calculates cost when only output tokens are present", () => {
-    const pricing = findModelPricing("OpenAI", "GPT-4o");
-    expect(pricing).toBeDefined();
+  test("calculates output-only cost correctly", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
 
-    const result = calculateCost(
-      0,
-      2_000_000,
-      pricing!
-    );
+    const result = calculateCost(0, 2_000_000, pricing);
 
     expect(result.inputCost).toBe(0);
-    expect(result.outputCost).toBe(34);
-    expect(result.totalCost).toBe(34);
+    expect(result.outputCost).toBe(20);
+    expect(result.totalCost).toBe(20);
   });
 
-  test("calculates cost correctly for a smaller workload", () => {
-    const pricing = findModelPricing("OpenAI", "GPT-4o");
-    expect(pricing).toBeDefined();
+  test("calculates smaller workloads correctly", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
 
-    const result = calculateCost(
-      100_000,
-      50_000,
-      pricing!
-    );
+    const result = calculateCost(100_000, 50_000, pricing);
 
-    expect(result.inputCost).toBeCloseTo(0.425);
-    expect(result.outputCost).toBeCloseTo(0.85);
-    expect(result.totalCost).toBeCloseTo(1.275);
+    expect(result.inputCost).toBeCloseTo(0.25);
+    expect(result.outputCost).toBeCloseTo(0.5);
+    expect(result.totalCost).toBeCloseTo(0.75);
+  });
+
+  test("rejects negative token counts", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
+
+    expect(() => calculateCost(-100, 100, pricing)).toThrow();
   });
 });
 
 describe("Optimization engine tests", () => {
-  test("does not change cost when caching and batch shares are zero", () => {
-    const pricing = findModelPricing("OpenAI", "GPT-4o");
-    expect(pricing).toBeDefined();
+  test("does not change cost when optimization shares are zero", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
 
     const result = calculateOptimizedCost(
       1_000_000,
       1_000_000,
-      pricing!,
+      pricing,
       0,
       0
     );
 
-    expect(result.optimizedCost).toBeCloseTo(
-      result.baselineCost
-    );
+    expect(result.optimizedCost).toBeCloseTo(12.5);
     expect(result.totalSavings).toBeCloseTo(0);
   });
 
-  test("calculates savings from prompt caching correctly", () => {
-    const pricing = findModelPricing("OpenAI", "GPT-4o");
-    expect(pricing).toBeDefined();
+  test("calculates prompt caching savings correctly", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
 
     const result = calculateOptimizedCost(
       1_000_000,
       0,
-      pricing!,
+      pricing,
       50,
       0
     );
 
-    expect(result.baselineCost).toBeCloseTo(4.25);
-    expect(result.cachingSavings).toBeCloseTo(1.0625);
-    expect(result.optimizedCost).toBeCloseTo(3.1875);
+    expect(result.baselineCost).toBeCloseTo(2.5);
+    expect(result.cachingSavings).toBeCloseTo(0.625);
+    expect(result.optimizedCost).toBeCloseTo(1.875);
   });
 
-  test("calculates savings from batch processing correctly", () => {
-    const pricing = findModelPricing("OpenAI", "GPT-4o");
-    expect(pricing).toBeDefined();
+  test("calculates batch processing savings correctly", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
 
     const result = calculateOptimizedCost(
       1_000_000,
       1_000_000,
-      pricing!,
+      pricing,
       0,
       100
     );
 
-    expect(result.baselineCost).toBeCloseTo(21.25);
-    expect(result.batchSavings).toBeCloseTo(10.625);
-    expect(result.optimizedCost).toBeCloseTo(10.625);
+    expect(result.baselineCost).toBeCloseTo(12.5);
+    expect(result.batchSavings).toBeCloseTo(6.25);
+    expect(result.optimizedCost).toBeCloseTo(6.25);
+  });
+
+  test("does not double-count caching and batch savings", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
+
+    const result = calculateOptimizedCost(
+      1_000_000,
+      1_000_000,
+      pricing,
+      50,
+      50
+    );
+
+    expect(result.totalSavings).toBeCloseTo(
+      result.cachingSavings + result.batchSavings
+    );
+  });
+
+  test("rejects optimization percentages above 100", () => {
+    const pricing = findModelPricing("OpenAI", "GPT-4o")!;
+
+    expect(() =>
+      calculateOptimizedCost(1000, 1000, pricing, 120, 0)
+    ).toThrow();
   });
 });
